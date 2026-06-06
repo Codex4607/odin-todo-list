@@ -3,9 +3,62 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Todo List</title>
+  <title>Document</title>
 </head>
 <body>
-  <div id="content"></div>
+  <div class="content">
+<div id="app">
+  <aside id="sidebar">
+    <div class="sidebar-header">
+      <h2>Projects</h2>
+      <button id="add-project-btn">+</button>
+    </div>
+
+    <div id="projects-list"></div>
+  </aside>
+
+  <main id="main-content">
+    <div class="main-header">
+      <h1 id="project-title">Select a Project</h1>
+      <button id="add-task-btn">+ Task</button>
+    </div>
+
+    <div id="tasks-container"></div>
+  </main>
+  <div id="project-modal" class="modal hidden">
+  <div class="modal-content">
+    <h2>Create Project</h2>
+
+    <form id="project-form">
+      <label for="project-name">Project Name</label>
+      <input
+        type="text"
+        id="project-name"
+        required
+      >
+
+      <label for="project-description">Description</label>
+      <textarea
+        id="project-description"
+        rows="4"
+      ></textarea>
+
+      <div class="modal-buttons">
+        <button type="submit">
+          Create
+        </button>
+
+        <button
+          type="button"
+          id="cancel-project-btn"
+        >
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+</div>
+  </div>
 </body>
 </html>

@@ -1,3 +1,169 @@
-body {
+* {
   margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family:
+    Inter,
+    system-ui,
+    sans-serif;
+
+  background: #f4f6f9;
+}
+
+#app {
+  display: flex;
+  height: 100vh;
+}
+
+#sidebar {
+  width: 280px;
+  background: white;
+  border-right: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-header {
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#projects-list {
+  padding: 0.75rem;
+}
+
+.project-card {
+  border: 1px solid #e5e7eb;
+  padding: 0.8rem;
+  margin-bottom: 0.5rem;
+  background: #f8fafc;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+.project-card:hover {
+  transform: translateY(-2px);
+}
+
+.project-card.active {
+  background: #dbeafe;
+}
+
+#main-content {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+}
+
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+}
+
+#tasks-container {
+  display: grid;
+  gap: 1rem;
+}
+
+.task-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1rem;
+  border: 1px solid #e5e7eb;
+}
+
+.task-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.task-description {
+  margin-top: 0.5rem;
+  color: #555;
+}
+
+.task-meta {
+  margin-top: 1rem;
+  display: flex;
+  gap: 1rem;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+}
+.task-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+
+.modal {
+  position: fixed;
+  inset: 0;
+
+  background: rgba(0, 0, 0, 0.4);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
+
+  width: 400px;
+
+  padding: 2rem;
+
+  border-radius: 12px;
+
+  box-shadow:
+    0 10px 30px rgba(0,0,0,0.15);
+}
+
+.modal-content h2 {
+  margin-bottom: 1rem;
+}
+
+.modal-content form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.modal-content input,
+.modal-content textarea {
+  padding: 0.75rem;
+
+  border: 1px solid #ddd;
+
+  border-radius: 8px;
+
+  font: inherit;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+
+  margin-top: 1rem;
+}
+.hidden {
+  display: none;
 }
