@@ -1,33 +1,59 @@
 import "./styles.css";
-import { createTodo } from "./todo.js";
-import { createProject, addTask } from "./project.js";
+import { addTask, createProject } from "./project.js";
 import { addProject } from "./projectManager.js";
 import { loadProjects, saveProjects } from "./storage.js";
 import { renderProjects, renderTasks } from "./dom.js";
+import { createTodo } from "./todo.js";
+
+// ======================
+// State
+// ======================
 
 let projects = loadProjects();
+let currentProject = null;
 
-const p1 = createProject("Academics", "College");
-const p2 = createProject("Fitness", "Gym stuff");
+// ======================
+// Temporary Test Data
+// ======================
 
-addProject(projects,p1);
-addProject(projects,p2);
+// const p1 = createProject("Academics", "College");
+// const p2 = createProject("Fitness", "Gym stuff");
 
-renderProjects(projects);
+// addProject(projects, p1);
+// addProject(projects, p2);
 
-const addProjectBtn = document.querySelector("#add-project-btn");
+// ======================
+// Initial Render
+// ======================
+function selectProject(project) {
+  currentProject = project;
+  renderTasks(projects,project);
+}
+renderProjects(projects, selectProject);
 
-const modal= document.querySelector("#project-modal");
+// ======================
+// Project Modal
+// ======================
 
-const cancelBtn = document.querySelector("#cancel-project-btn");
+const projectModal = document.querySelector("#project-modal");
+
+const addProjectBtn =
+  document.querySelector("#add-project-btn");
+
+const cancelBtn =
+  document.querySelector("#cancel-project-btn");
 
 addProjectBtn.addEventListener("click", () => {
-modal.classList.remove("hidden");
+ projectModal.classList.remove("hidden");
 });
 
 cancelBtn.addEventListener("click", () => {
-  modal.classList.add("hidden");
+ projectModal.classList.add("hidden");
 });
+
+// ======================
+// Project Form
+// ======================
 
 const projectForm = document.querySelector("#project-form");
 
@@ -40,28 +66,93 @@ projectForm.addEventListener("submit", (event) => {
   const projectDescriptionInput =
     document.querySelector("#project-description");
 
-  const projectName = projectNameInput.value;
-  const description = projectDescriptionInput.value;
+  const projectName =
+    projectNameInput.value;
 
-  const project = createProject(
-    projectName,
-    description
-  );
+  const description =
+    projectDescriptionInput.value;
+
+  const project =
+    createProject(projectName, description);
 
   if (addProject(projects, project)) {
-    console.log("Project Added successfully");
+    console.log("Project Added Successfully");
 
     saveProjects(projects);
 
-    modal.classList.add("hidden");
+   projectModal.classList.add("hidden");
 
     projectForm.reset();
+
+    renderProjects(projects, selectProject);
   } else {
     alert("Project name cannot be repeated!");
 
     projectNameInput.value = "";
     projectNameInput.focus();
   }
+});
 
-  renderProjects(projects);
+// ======================
+// Task Modal
+// ======================
+
+const addTaskBtn = document.querySelector("#add-task-btn");
+const taskModal = document.querySelector("#task-modal");
+const taskCancelBtn = document.querySelector("#cancel-task-btn");
+
+addTaskBtn.addEventListener("click",()=>{
+  if (currentProject === null) {
+    alert("Please select a project first!");
+    return;
+  }
+  taskModal.classList.remove("hidden");
+});
+
+taskCancelBtn.addEventListener("click",()=>{
+  taskModal.classList.add("hidden");
+});
+
+
+
+// ======================
+// Task Form
+// ======================
+const taskForm = document.querySelector("#task-form");
+
+taskForm.addEventListener("submit",(event)=>{
+  event.preventDefault();
+  const taskNameInput=document.querySelector("#task-name");
+
+  const taskDescriptionInput=document.querySelector("#task-description");
+
+  const taskDueDateInput=document.querySelector("#due-date");
+
+  const taskPriorityInput=document.querySelector("#task-priority");
+
+  const taskName=taskNameInput.value;
+
+  const taskDescription=taskDescriptionInput.value;
+
+  const taskDueDate=taskDueDateInput.value;
+
+  const taskPriority=taskPriorityInput.value;
+
+  const task=createTodo(taskName,taskDescription,taskDueDate,taskPriority);
+
+  if(addTask(currentProject,task)){
+    console.log("Task Added Successfully");
+    
+    saveProjects(projects);
+    taskModal.classList.add("hidden");
+
+    taskForm.reset();
+
+    renderTasks(projects,currentProject);
+  }
+  else{
+    alert("Task name cannot be repeated!");
+    taskNameInput.value="";
+    taskNameInput.focus();
+  }
 });

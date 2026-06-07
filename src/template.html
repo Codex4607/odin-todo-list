@@ -7,58 +7,95 @@
 </head>
 <body>
   <div class="content">
-<div id="app">
-  <aside id="sidebar">
-    <div class="sidebar-header">
-      <h2>Projects</h2>
-      <button id="add-project-btn">+</button>
-    </div>
+    <div id="app">
+      <aside id="sidebar">
+        <div class="sidebar-header">
+          <h2>Projects</h2>
+          <button id="add-project-btn">+</button>
+        </div>
 
-    <div id="projects-list"></div>
-  </aside>
+        <div id="projects-list"></div>
+      </aside>
 
-  <main id="main-content">
-    <div class="main-header">
-      <h1 id="project-title">Select a Project</h1>
-      <button id="add-task-btn">+ Task</button>
-    </div>
+      <main id="main-content">
+        <div class="main-header">
+          <h1 id="project-title">Select a Project</h1>
+          <button id="add-task-btn">+ Task</button>
+        </div>
 
-    <div id="tasks-container"></div>
-  </main>
-  <div id="project-modal" class="modal hidden">
-  <div class="modal-content">
-    <h2>Create Project</h2>
+        <div id="tasks-container"></div>
+      </main>
 
-    <form id="project-form">
-      <label for="project-name">Project Name</label>
-      <input
-        type="text"
-        id="project-name"
-        required
-      >
+      <div id="project-modal" class="modal hidden">
+      <div class="modal-content">
+        <h2>Create Project</h2>
 
-      <label for="project-description">Description</label>
-      <textarea
-        id="project-description"
-        rows="4"
-      ></textarea>
+        <form id="project-form">
+          <label for="project-name">Project Name</label>
+          <input
+            type="text"
+            id="project-name"
+            required
+          >
 
-      <div class="modal-buttons">
-        <button type="submit">
-          Create
-        </button>
+          <label for="project-description">Description</label>
+          <textarea
+            id="project-description"
+            rows="4"
+          ></textarea>
 
-        <button
-          type="button"
-          id="cancel-project-btn"
-        >
-          Cancel
-        </button>
+          <div class="modal-buttons">
+            <button type="submit">
+              Create
+            </button>
+
+            <button
+              type="button"
+              id="cancel-project-btn"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
       </div>
-    </form>
-  </div>
-</div>
-</div>
+      </div>
+      
+      <div id="task-modal" class="modal hidden">
+      <div class="modal-content">
+        <h2>Create a Task</h2>
+
+        <form id="task-form">
+          <label for="task-name">Task Name</label>
+          <input type="text" id="task-name" required>
+          
+          <label for="task-description">Description</label>
+          <textarea id="task-description" rows="4"></textarea>
+
+          <label for="due-date">Due Date</label>
+          <input type="date"  id="due-date" required>
+
+          <label for="task-priority">Priority</label>
+          <select id="task-priority">
+            <option value="High" selected>High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
+          <div class="modal-buttons">
+            <button type="submit">
+              Create Task
+            </button>
+
+            <button
+              type="button"
+              id="cancel-task-btn"
+            >
+              Cancel 
+            </button>
+            </div>
+        </form>
+      </div>
+      </div>
+    </div>
   </div>
 </body>
 </html>
