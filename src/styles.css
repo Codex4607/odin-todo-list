@@ -35,8 +35,14 @@ body {
 
 #projects-list {
   padding: 0.75rem;
-}
+  flex: 1;           
 
+}
+.project-header{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
 .project-card {
   border: 1px solid #e5e7eb;
   padding: 0.8rem;
@@ -70,6 +76,8 @@ body {
 #tasks-container {
   display: grid;
   gap: 1rem;
+  align-content: start;
+  min-height: 60vh;
 }
 
 .task-card {
@@ -91,8 +99,12 @@ body {
 
 .task-meta {
   margin-top: 1rem;
+
   display: flex;
-  gap: 1rem;
+  flex-direction: column;
+
+  gap: 0.25rem;
+
   font-size: 0.9rem;
   color: #666;
 }
@@ -196,4 +208,47 @@ button {
   color: #dc2626;
 
   padding: 0;
+}
+
+.completed-task {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.empty-projects {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  width: 100%;
+  color: #666;
+}
+
+.empty-tasks {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  width:100%;
+  min-height: 60vh;
+  color: #666;
+}
+
+.priority-high {
+  color: #dc2626;
+}
+
+.priority-medium {
+  color: #f59e0b;
+}
+
+.priority-low {
+  color: #16a34a;
+}
+.task-card:hover {
+  transform: translateY(-2px);
+}
+.task-card {
+  transition: 0.15s;
 }

@@ -27,9 +27,16 @@ let currentProject = null;
 // ======================
 function selectProject(project) {
   currentProject = project;
-  renderTasks(projects,project);
+
+  renderProjects(
+    projects,
+    selectProject,
+    currentProject
+  );
+
+  renderTasks(projects, project);
 }
-renderProjects(projects, selectProject);
+renderProjects(projects, selectProject,currentProject);
 
 // ======================
 // Project Modal
@@ -83,8 +90,9 @@ projectForm.addEventListener("submit", (event) => {
    projectModal.classList.add("hidden");
 
     projectForm.reset();
-
-    renderProjects(projects, selectProject);
+    currentProject = project;
+    renderProjects(projects, selectProject, currentProject);
+    renderTasks(projects, currentProject);
   } else {
     alert("Project name cannot be repeated!");
 
